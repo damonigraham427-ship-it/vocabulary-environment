@@ -69,3 +69,6 @@ details.emt-step summary { cursor: pointer; font-weight: 600; }
 #prefix-practice .prefix-row h4 { margin:.25rem 0; }
 #prefix-practice textarea { box-sizing:border-box; display:block; width:100%; min-height:5rem; font:inherit; }
 #prefix-practice [hidden] { display:none; }
+
+.env-btn { display: block; padding: 0.9rem 1.2rem; margin: 0.75rem 0; border: 2px solid #111827; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.env-btn:hover { border-color: #1d4ed8; }
