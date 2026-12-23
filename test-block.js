@@ -1,10 +1,10 @@
 // Test Block move system, adapted from the exams site's test-block.js.
 // Three blocks instead of one. Every expandable tab (details.emt-step)
-// gets buttons to send it to Test Block 1, 2 or 3; tabs on a Test Block
+// gets buttons to send it to TB 1, 2 or 3; tabs on a Test Block
 // page get "Send back", returning them to their exact original spot.
 // Moves persist in localStorage under the existing key
 // "exams-test-block-v1", so the owner's current list is preserved:
-// entries without a block (from the exams site) map to Test Block 1.
+// entries without a block (from the exams site) map to TB 1.
 // Tab ids are deterministic (title slug + home page + position on that
 // page), so a saved entry still matches its tab after a reload.
 // Content pages are empty shells for now, so the system scans on load
@@ -43,7 +43,7 @@
   }
   function tabTitle(tab) {
     var summary = tab.querySelector('summary');
-    return summary ? summary.textContent.replace(/Send to Test Block [123]/g, '').replace(/Send back/g, '').trim() : tab.textContent.trim();
+    return summary ? summary.textContent.replace(/(Send to Test Block |TB )[123]/g, '').replace(/Send back/g, '').trim() : tab.textContent.trim();
   }
   function homePageOf(tab) {
     var page = tab.closest('.pamphlet-page');
@@ -85,7 +85,7 @@
       BLOCKS.forEach(function (block) {
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = 'Send to Test Block ' + block;
+        btn.textContent = 'TB ' + block;
         btn.addEventListener('click', function (event) { event.preventDefault(); event.stopPropagation(); moveToTestBlock(tab, block); });
         controls.appendChild(btn);
       });

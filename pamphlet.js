@@ -3,16 +3,16 @@
 // page-selection bar, per-tab reorder controls, device-saved order
 // (localStorage), and a Reset order control. Page ids here are names,
 // not numbers, because this pamphlet's pages are Page 7, Page 8, Page 9,
-// Test Block 1-3 and Leaderboard.
+// TB 1-3 and Leaderboard.
 (function () {
   'use strict';
   var ORDER_KEY = 'vocabulary-environment-page-order';
   var DEFAULT_ORDER = ['environment','test-block-1','test-block-2','test-block-3','leaderboard'];
   var TITLES = {
     'environment': 'Vocabulary',
-    'test-block-1': 'Test Block 1',
-    'test-block-2': 'Test Block 2',
-    'test-block-3': 'Test Block 3',
+    'test-block-1': 'TB 1',
+    'test-block-2': 'TB 2',
+    'test-block-3': 'TB 3',
     'leaderboard': 'Leaderboard'
   };
 
