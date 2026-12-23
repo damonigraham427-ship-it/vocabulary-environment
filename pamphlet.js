@@ -7,13 +7,14 @@
 (function () {
   'use strict';
   var ORDER_KEY = 'vocabulary-environment-page-order';
-  var DEFAULT_ORDER = ['environment','test-block-1','test-block-2','test-block-3','leaderboard'];
+  var DEFAULT_ORDER = ['environment','test-block-1','test-block-2','test-block-3','leaderboard','zero-attempts'];
   var TITLES = {
     'environment': 'Vocabulary',
     'test-block-1': 'TB 1',
     'test-block-2': 'TB 2',
     'test-block-3': 'TB 3',
-    'leaderboard': 'Leaderboard'
+    'leaderboard': 'Leaderboard',
+    'zero-attempts': '0 Attempts'
   };
 
   function readOrder() {
