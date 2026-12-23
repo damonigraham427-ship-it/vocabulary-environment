@@ -15,10 +15,10 @@
 <p class="intro">The Vocabulary environment: the original Page 7 contents, as its own site.</p>
 <nav class="page-bar" id="page-bar" role="tablist" aria-label="Page selection">
 <button class="page-tab" data-page="environment" role="tab" aria-selected="true"><span class="page-tab-label">Vocabulary</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move Vocabulary left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move Vocabulary right" title="Move right">&#9654;</span></button>
-  <button class="page-tab" data-page="test-block-1" role="tab" aria-selected="false"><span class="page-tab-label">TB 1</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move TB 1 left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move TB 1 right" title="Move right">&#9654;</span></button>
-  <button class="page-tab" data-page="test-block-2" role="tab" aria-selected="false"><span class="page-tab-label">TB 2</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move TB 2 left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move TB 2 right" title="Move right">&#9654;</span></button>
-  <button class="page-tab" data-page="test-block-3" role="tab" aria-selected="false"><span class="page-tab-label">TB 3</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move TB 3 left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move TB 3 right" title="Move right">&#9654;</span></button>
-  <button class="page-tab" data-page="leaderboard" role="tab" aria-selected="false"><span class="page-tab-label">Leaderboard</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move Leaderboard left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move Leaderboard right" title="Move right">&#9654;</span></button><button class="page-tab" data-page="zero-attempts" role="tab" aria-selected="false"><span class="page-tab-label">0 Attempts</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move 0 Attempts left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move 0 Attempts right" title="Move right">&#9654;</span></button><button class="page-tab" data-page="done" role="tab" aria-selected="false"><span class="page-tab-label">Done</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move Done left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move Done right" title="Move right">&#9654;</span></button>
+  
+  
+  
+  <button class="page-tab" data-page="leaderboard" role="tab" aria-selected="false"><span class="page-tab-label">Leaderboard</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move Leaderboard left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move Leaderboard right" title="Move right">&#9654;</span></button><button class="page-tab" data-page="zero-attempts" role="tab" aria-selected="false"><span class="page-tab-label">0 Attempts</span><span class="move-btn" data-move="-1" role="button" tabindex="0" aria-label="Move 0 Attempts left" title="Move left">&#9664;</span><span class="move-btn" data-move="1" role="button" tabindex="0" aria-label="Move 0 Attempts right" title="Move right">&#9654;</span></button>
 </nav>
 <p><button class="reset-order" id="reset-order" type="button">Reset order</button></p>
 
@@ -230,32 +230,15 @@
   </div>
 </section>
 
-<section class="pamphlet-page" data-page="test-block-1" id="page-test-block-1" role="tabpanel" aria-label="TB 1">
-  <h2>TB 1</h2>
-  <div class="test-block-list" data-test-block="1"></div>
-</section>
 
-<section class="pamphlet-page" data-page="test-block-2" id="page-test-block-2" role="tabpanel" aria-label="TB 2">
-  <h2>TB 2</h2>
-  <div class="test-block-list" data-test-block="2"></div>
-</section>
 
-<section class="pamphlet-page" data-page="test-block-3" id="page-test-block-3" role="tabpanel" aria-label="TB 3">
-  <h2>TB 3</h2>
-  <div class="test-block-list" data-test-block="3"></div>
-</section>
 
 <section class="pamphlet-page" data-page="leaderboard" id="page-leaderboard" role="tabpanel" aria-label="Leaderboard">
   <h2>Leaderboard</h2>
   <p class="empty-note">Top 50 tests by times taken. Only tests taken at least once are shown. The list refreshes every time this page is shown.</p>
   <p id="leaderboard-status" class="leaderboard-status" aria-live="polite">Loading leaderboard&hellip;</p>
   <ol id="leaderboard-list" class="leaderboard-list"></ol>
-</section><section class="pamphlet-page" data-page="zero-attempts" id="page-zero-attempts" role="tabpanel" aria-label="0 Attempts"><h2>0 Attempts</h2><p class="empty-note">Every exam never attempted. The list refreshes every time this page is shown.</p><p id="zero-attempts-status" class="leaderboard-status" aria-live="polite">Loading 0 Attempts&hellip;</p><ol id="zero-attempts-list" class="leaderboard-list"></ol></section><section class="pamphlet-page" data-page="done" id="page-done" role="tabpanel" aria-label="Done">
-  <h2>Done</h2>
-  <p class="empty-note">Tests marked done. Send one back to TB 1, 2, or 3, or back to its home page.</p>
-  <div class="test-block-list" data-test-block="done"></div>
-</section>
-
+</section><section class="pamphlet-page" data-page="zero-attempts" id="page-zero-attempts" role="tabpanel" aria-label="0 Attempts"><h2>0 Attempts</h2><p class="empty-note">Every exam never attempted. The list refreshes every time this page is shown.</p><p id="zero-attempts-status" class="leaderboard-status" aria-live="polite">Loading 0 Attempts&hellip;</p><ol id="zero-attempts-list" class="leaderboard-list"></ol></section>
 </main>
 </body>
 </html>
