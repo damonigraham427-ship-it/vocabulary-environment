@@ -1,4 +1,6 @@
 // Leaderboard: ranked top 50 tests by the shared "exam-takes"
+// counters. Each exam name is a retake link: it opens the quiz with
+// back=leaderboard and this site's host, so Back returns here.
 // localStorage counters (keyed by chapter index), shared with the exams
 // site on the same github.io origin. Only tests taken at least once are
 // shown. The list refreshes every time the Leaderboard page is shown.
@@ -20,6 +22,15 @@
   };
   var titleCache = null;
   var titlePromise = null;
+
+  function siteHost() {
+    var links = document.querySelectorAll('a[href*="discord-chapter-quiz.html"]');
+    for (var i = 0; i < links.length; i++) {
+      var m = /[?&]host=([a-z-]+)/.exec(links[i].getAttribute('href') || '');
+      if (m) return m[1];
+    }
+    return '';
+  }
 
   function readTakes() {
     try { return JSON.parse(localStorage.getItem(TAKES_KEY) || '{}') || {}; }
@@ -77,7 +88,8 @@
       }
       top.forEach(function (row) {
         var li = document.createElement('li');
-        var name = document.createElement('strong');
+        var name = document.createElement('a');
+        name.href = QUIZ_BANK_URL + '?chapter=' + row.chapter + '&view=quiz&v=tier-notes&back=leaderboard' + (siteHost() ? '&host=' + siteHost() : '');
         name.textContent = titleFor(row.chapter, titles);
         var count = document.createElement('span');
         count.className = 'leaderboard-count';
