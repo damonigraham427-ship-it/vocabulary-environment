@@ -38,14 +38,13 @@
       if (chapter === null) return;
       var count = takes[String(chapter)] || 0;
       var existing = link.parentElement && link.parentElement.querySelector(':scope > .taken[data-chapter="' + chapter + '"]');
-      if (count <= 0) { if (existing) existing.remove(); return; }
       if (!existing) {
         existing = document.createElement('span');
         existing.className = 'taken';
         existing.dataset.chapter = chapter;
         link.insertAdjacentElement('afterend', existing);
       }
-      existing.textContent = 'Taken ' + count + (count === 1 ? ' time' : ' times');
+      existing.textContent = 'Taken: ' + count;
     });
   }
 
