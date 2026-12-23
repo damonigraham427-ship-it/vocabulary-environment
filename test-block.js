@@ -25,8 +25,8 @@
   }
   function normalize(entry) {
     if (!entry || typeof entry !== 'object') return null;
-    var block = parseInt(entry.block, 10);
-    if (BLOCKS.indexOf(block) === -1) block = 1;
+    var block = entry.block === 'done' ? 'done' : parseInt(entry.block, 10);
+    if (block !== 'done' && BLOCKS.indexOf(block) === -1) block = 1;
     return { id: String(entry.id || ''), title: String(entry.title || ''), html: String(entry.html || ''), page: String(entry.page || ''), index: parseInt(entry.index, 10) || 0, block: block };
   }
   function slug(text) {
@@ -43,7 +43,11 @@
   }
   function tabTitle(tab) {
     var summary = tab.querySelector('summary');
-    return summary ? summary.textContent.replace(/(Send to Test Block |TB )[123]/g, '').replace(/Send back/g, '').trim() : tab.textContent.trim();
+    if (!summary) return tab.textContent.trim();
+    var clone = summary.cloneNode(true);
+    var controls = clone.querySelector('.test-block-controls');
+    if (controls) controls.remove();
+    return clone.textContent.trim();
   }
   function homePageOf(tab) {
     var page = tab.closest('.pamphlet-page');
@@ -60,11 +64,15 @@
   function isOnTestBlock(tab) {
     return !!tab.closest('.test-block-list');
   }
+  function isOnDone(tab) {
+    var list = tab.closest('.test-block-list');
+    return !!list && list.dataset.testBlock === 'done';
+  }
 
   function ensureControls(tab) {
     var summary = tab.querySelector('summary');
     if (!summary) return;
-    var mode = isOnTestBlock(tab) ? 'block' : 'home';
+    var mode = isOnDone(tab) ? 'done' : (isOnTestBlock(tab) ? 'block' : 'home');
     var controls = summary.querySelector('.test-block-controls');
     if (controls && controls.dataset.mode === mode) return;
     if (!controls) {
@@ -74,14 +82,15 @@
     }
     controls.dataset.mode = mode;
     controls.innerHTML = '';
-    if (mode === 'block') {
+    function addBackButton() {
       var back = document.createElement('button');
       back.type = 'button';
       back.className = 'send-back-btn';
       back.textContent = 'Send back';
       back.addEventListener('click', function (event) { event.preventDefault(); event.stopPropagation(); sendBack(tab); });
       controls.appendChild(back);
-    } else {
+    }
+    function addBlockButtons() {
       BLOCKS.forEach(function (block) {
         var btn = document.createElement('button');
         btn.type = 'button';
@@ -90,21 +99,52 @@
         controls.appendChild(btn);
       });
     }
+    function addDoneButton() {
+      var doneBtn = document.createElement('button');
+      doneBtn.type = 'button';
+      doneBtn.className = 'done-btn';
+      doneBtn.textContent = 'Done';
+      doneBtn.addEventListener('click', function (event) { event.preventDefault(); event.stopPropagation(); moveToDone(tab); });
+      controls.appendChild(doneBtn);
+    }
+    if (mode === 'block') { addBackButton(); addDoneButton(); }
+    else if (mode === 'done') { addBlockButtons(); addBackButton(); }
+    else { addBlockButtons(); addDoneButton(); }
     controls.addEventListener('click', function (event) { event.stopPropagation(); });
+  }
+
+  function homeSpot(tab, state, id) {
+    var existing = null;
+    state.forEach(function (e) { if (e.id === id) existing = e; });
+    if (isOnTestBlock(tab) && existing) return { page: existing.page, index: existing.index };
+    var homePage = homePageOf(tab);
+    var siblings = tabsOnPage(homePage);
+    var index = siblings.indexOf(tab);
+    return { page: homePage, index: index < 0 ? 0 : index };
   }
 
   function moveToTestBlock(tab, block) {
     var state = loadState().map(normalize).filter(Boolean);
     var id = tabId(tab);
-    var homePage = homePageOf(tab);
-    var siblings = tabsOnPage(homePage);
-    var index = siblings.indexOf(tab);
+    var spot = homeSpot(tab, state, id);
     state = state.filter(function (e) { return e.id !== id; });
-    state.push({ id: id, title: tabTitle(tab), html: tab.outerHTML, page: homePage, index: index < 0 ? 0 : index, block: block });
+    state.push({ id: id, title: tabTitle(tab), html: tab.outerHTML, page: spot.page, index: spot.index, block: block });
     saveState(state);
     var list = blockList(block);
     if (list) { list.appendChild(tab); ensureControls(tab); }
     if (window.SkillsPamphlet) window.SkillsPamphlet.showPage('test-block-' + block);
+  }
+
+  function moveToDone(tab) {
+    var state = loadState().map(normalize).filter(Boolean);
+    var id = tabId(tab);
+    var spot = homeSpot(tab, state, id);
+    state = state.filter(function (e) { return e.id !== id; });
+    state.push({ id: id, title: tabTitle(tab), html: tab.outerHTML, page: spot.page, index: spot.index, block: 'done' });
+    saveState(state);
+    var list = blockList('done');
+    if (list) { list.appendChild(tab); ensureControls(tab); }
+    if (window.SkillsPamphlet) window.SkillsPamphlet.showPage('done');
   }
 
   function sendBack(tab) {
@@ -156,5 +196,5 @@
     }
   });
 
-  window.TestBlock = { moveToTestBlock: moveToTestBlock, sendBack: sendBack, loadState: loadState, STORAGE_KEY: STORAGE_KEY };
+  window.TestBlock = { moveToTestBlock: moveToTestBlock, moveToDone: moveToDone, sendBack: sendBack, loadState: loadState, STORAGE_KEY: STORAGE_KEY };
 })();
