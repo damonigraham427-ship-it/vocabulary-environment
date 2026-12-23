@@ -21,7 +21,7 @@
   }
   function normalize(entry) {
     var block = entry.block === 'done' ? 'done' : parseInt(entry.block, 10);
-    if (block !== 'done' && [1, 2, 3].indexOf(block) === -1) block = 1;
+    if (block !== 'done' && !(block >= 1)) block = 1;
     var id = String(entry.id);
     // Legacy id rewrites from the main site's older test-block.js.
     id = id.replace('exams-1-5-7-grading-exams', 'exams-1-5-12-grading-exams')
