@@ -9,6 +9,7 @@
 (function () {
   'use strict';
   var STORAGE_KEY = 'exams-test-block-v1';
+  var NW_KEY = 'exams-needs-work-v1';
 
   function loadState() {
     try {
@@ -34,6 +35,15 @@
   function saveState(state) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
   }
+  function loadNW() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(NW_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(function (e) { return e && typeof e.id === 'string'; }) : [];
+    } catch (err) { return []; }
+  }
+  function saveNW(list) {
+    try { localStorage.setItem(NW_KEY, JSON.stringify(list)); } catch (err) {}
+  }
   function slug(text, max) {
     return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, max || 80) || 'tab';
   }
@@ -56,7 +66,7 @@
     var summary = summaryOf(tab);
     if (!summary) return tab.textContent.trim();
     var clone = summary.cloneNode(true);
-    clone.querySelectorAll('.test-block-btn, .test-block-controls').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('.test-block-btn, .test-block-controls, .needs-work-btn').forEach(function (n) { n.remove(); });
     return clone.textContent.replace(/\s+/g, ' ').trim();
   }
   function rawSummaryText(tab) {
@@ -101,7 +111,8 @@
     if (document.getElementById('test-block-style')) return;
     var st = document.createElement('style');
     st.id = 'test-block-style';
-    st.textContent = '.test-block-btn{margin-left:.5rem;font-size:.78rem;line-height:1.25;padding:.12rem .5rem;border:1px solid #154ca1;background:#fff;color:#154ca1;border-radius:6px;cursor:pointer;vertical-align:middle;white-space:nowrap}.test-block-btn:hover{background:#e9f1ff}';
+    st.textContent = '.test-block-btn{margin-left:.5rem;font-size:.78rem;line-height:1.25;padding:.12rem .5rem;border:1px solid #154ca1;background:#fff;color:#154ca1;border-radius:6px;cursor:pointer;vertical-align:middle;white-space:nowrap}.test-block-btn:hover{background:#e9f1ff}'
+      + '.needs-work-btn{margin-left:.5rem;font-size:.78rem;line-height:1.25;padding:.12rem .5rem;border:1px solid #a16207;background:#fff;color:#a16207;border-radius:6px;cursor:pointer;vertical-align:middle;white-space:nowrap}.needs-work-btn:hover{background:#fef9c3}.needs-work-btn.on{background:#fef08a}';
     document.head.appendChild(st);
   }
   function ensureButton(tab) {
@@ -119,6 +130,41 @@
     });
     btn.addEventListener('mousedown', function (event) { event.stopPropagation(); });
     summary.appendChild(btn);
+  }
+  function ensureNWButton(tab) {
+    var summary = summaryOf(tab);
+    if (!summary) return;
+    var id = tabId(tab);
+    var btn = summary.querySelector(':scope > .needs-work-btn');
+    var doubled = loadNW().some(function (e) { return e.id === id; });
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'needs-work-btn';
+      btn.addEventListener('click', function (event) {
+        event.preventDefault(); event.stopPropagation();
+        toggleNeedsWork(tab);
+      });
+      btn.addEventListener('mousedown', function (event) { event.stopPropagation(); });
+      summary.appendChild(btn);
+    }
+    btn.textContent = (doubled ? '\u2611' : '\u2610') + ' Needs work';
+    btn.classList.toggle('on', doubled);
+    btn.setAttribute('aria-pressed', doubled ? 'true' : 'false');
+    btn.setAttribute('aria-label', 'Double into Needs Work: ' + cleanTitle(tab));
+  }
+  function toggleNeedsWork(tab) {
+    var id = tabId(tab);
+    if (!id) return;
+    var list = loadNW();
+    if (list.some(function (e) { return e.id === id; })) {
+      saveNW(list.filter(function (e) { return e.id !== id; }));
+    } else {
+      var siblings = tabsOnPage(pageIdOf(tab), isMainMode(tab));
+      list.push({ id: id, title: cleanTitle(tab), html: tab.outerHTML, page: pageIdOf(tab), index: siblings.indexOf(tab) });
+      saveNW(list);
+    }
+    ensureNWButton(tab);
   }
   function sendToTestBlock(tab) {
     var id = tabId(tab);
@@ -151,6 +197,7 @@
         tab.remove();
       } else {
         ensureButton(tab);
+        ensureNWButton(tab);
       }
     });
     if (dirty) saveState(state);
@@ -167,5 +214,5 @@
       observer.observe(document.body, { childList: true, subtree: true });
     }
   });
-  window.TestBlockHome = { sendToTestBlock: sendToTestBlock, loadState: loadState, STORAGE_KEY: STORAGE_KEY };
+  window.TestBlockHome = { sendToTestBlock: sendToTestBlock, loadState: loadState, STORAGE_KEY: STORAGE_KEY, NW_KEY: NW_KEY, loadNW: loadNW };
 })();
