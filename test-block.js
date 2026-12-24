@@ -20,14 +20,16 @@
     } catch (err) { return []; }
   }
   function normalize(entry) {
-    var block = entry.block === 'done' ? 'done' : parseInt(entry.block, 10);
-    if (block !== 'done' && !(block >= 1)) block = 1;
+    var done = !!entry.done;
+    var block = parseInt(entry.block, 10);
+    if (entry.block === 'done') { block = 1; done = true; }
+    if (!(block >= 1)) block = 1;
     var id = String(entry.id);
     // Legacy id rewrites from the main site's older test-block.js.
     id = id.replace('exams-1-5-7-grading-exams', 'exams-1-5-12-grading-exams')
            .replace('exams-1-3-5-grading-exams', 'exams-1-5-12-grading-exams')
            .replace('exams-1-5-9-grading-exams', 'exams-1-5-12-grading-exams');
-    return { id: id, title: String(entry.title || ''), html: String(entry.html || ''), page: String(entry.page == null ? '' : entry.page), index: parseInt(entry.index, 10) || 0, block: block };
+    return { id: id, title: String(entry.title || ''), html: String(entry.html || ''), page: String(entry.page == null ? '' : entry.page), index: parseInt(entry.index, 10) || 0, block: block, done: done };
   }
   function saveState(state) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
